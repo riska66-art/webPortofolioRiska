@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>webPortofolio</title>
+    
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS CDN (Framework Utama sesuai instruksi) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS untuk Estetika & Animasi -->
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #0f172a;
+            /* Palet Warna Latar Belakang yang Berbeda & Menarik untuk Tiap Halaman */
+            --bg-home: #e0f2fe;       /* Biru Langit Lembut (Sky Blue) */
+            --bg-about: #ffffff;      /* Putih Bersih */
+            --bg-skills: #eef2ff;     /* Indigo / Ungu Muda Lembut */
+            --bg-projects: #f0fdf4;   /* Hijau Mint Segar (Emerald Soft) */
+            --bg-contact: #fffbeb;    /* Krem / Kuning Hangat Lembut */
+            --bg-footer: #1e293b;     /* Slate Gelap Elegan */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background-color: var(--bg-about);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Pembatas Garis Gelombang (Wave Divider) */
+        .wave-divider {
+            display: block;
+            width: 100%;
+            height: 75px;
+            margin-top: -1px;
+            line-height: 0;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.92);
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #334155 !important;
+            position: relative;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 4px;
+            left: 1rem;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: calc(100% - 2rem);
+        }
+
+        /* Hero / Home Section - Background 1 (Biru Langit Cerah) */
+        .hero-section {
+            min-height: 92vh;
+            padding-top: 110px;
+            padding-bottom: 40px;
+            background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 55%, #dbeafe 100%);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-img {
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+            border: 6px solid #ffffff;
+            transition: transform 0.4s ease;
+        }
+
+        .hero-img:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Section Backgrounds & Headings */
+        .section-padding {
+            padding: 70px 0 80px 0;
+        }
+
+        /* Background 2: About Me (Putih Bersih) */
+        .bg-section-about {
+            background-color: var(--bg-about);
+        }
+
+        /* Background 3: Skills (Indigo Lembut) */
+        .bg-section-skills {
+            background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+        }
+
+        /* Background 4: Portfolio / Projects (Hijau Mint Segar) */
+        .bg-section-projects {
+            background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+
+        /* Background 5: Contact (Krem Hangat) */
+        .bg-section-contact {
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+        }
+
+        /* Background 6: Footer (Gelap Elegan) */
+        .bg-section-footer {
+            background-color: var(--bg-footer);
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background-color: rgba(37, 99, 235, 0.12);
+            color: var(--primary-color);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        /* Hobby Card di About Me */
+        .hobby-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+            border-color: var(--primary-color);
+        }
+
+        .hobby-card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+        }
+
+        /* Skills Card (Foto Diri Membuat Proyek) */
+        .skill-card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(79, 70, 229, 0.16);
+        }
+
+        .skill-photo-container {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .skill-photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card:hover .skill-photo-container img {
+            transform: scale(1.06);
+        }
+
+        /* Portfolio Card */
+        .project-card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1);
+            transition: all 0.35s ease;
+            height: 100%;
+            background: #ffffff;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(15, 23, 42, 0.12);
+        }
+
+        .project-img-container {
+            overflow: hidden;
+            position: relative;
+            height: 210px;
+        }
+
+        .project-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img-container img {
+            transform: scale(1.08);
+        }
+
+        /* Contact Form Card */
+        .contact-box {
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.06);
+            border: 1px solid #f1f5f9;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+        }
+        #about img {
+            max-height: 360px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .hobby-card img {
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+        .skill-photo-container {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+            padding: 8px 8px 0;
+        }
+        .skill-photo-container img{
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+        .project-img-container{
+            width: 100%;
+            height: auto;
+            overflow: visible;
+            padding: 8px 8px 0;
+        }
+        .project-img-container img{
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            display: block;
+            border-radius: 10;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90" tabindex="0">
+
+    <!-- ==================== 1. NAVBAR / NAVIGASI ==================== -->
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <!-- Brand / Logo -->
+            <a class="navbar-brand fw-bold fs-4 text-primary" href="#home">
+            </a>
+            
+            <!-- Tombol Hamburger Mobile -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Daftar Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Proyek Saya</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="#contact" class="btn btn-primary-custom btn-sm px-4 py-2">Hubungi Saya</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== 2. HOME / BERANDA SECTION ==================== -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <!-- Teks Perkenalan -->
+                <div class="col-lg-7 text-center text-lg-start">
+                    <span class="section-badge">👋 Halo, Selamat Datang di Portofolio Saya</span>
+                    <h1 class="display-4 fw-bold text-dark mb-3 lh-sm">
+                        <span class="text-primary">Riska Amelia</span>
+                    </h1>
+                    <p class="lead text-secondary mb-4 pe-lg-5">
+                        Mahasiswa Sistem Informasi yang berfokus pada pengembangan website modern, responsif, dan ramah pengguna.
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                        <a href="#projects" class="btn btn-primary-custom">
+                            <i class="bi bi-folder2-open me-2"></i>Lihat Proyek Saya
+                        </a>
+                        <a href="#about" class="btn btn-light border rounded-3 px-4 py-2 d-flex align-items-center fw-semibold shadow-sm">
+                            Tentang Saya <i class="bi bi-arrow-down-short fs-5 ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 1 Gambar Utama Halaman Home -->
+                <div class="col-lg-5 text-center">
+                    <div class="hero-img-wrapper">
+                        <img src="gambar/fropil.jpeg" 
+                             alt="Foto Utama riska amelia" 
+                             class="img-fluid hero-img" 
+                             style="max-height: 450px; width: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gelombang Transisi: Home (#dbeafe) -> About Me (#ffffff) -->
+    <div style="background-color: #dbeafe;">
+        <svg class="wave-divider" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path fill="#ffffff" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+        </svg>
+    </div>
+
+    <!-- ==================== 3. ABOUT ME (TENTANG SAYA + 3 HOBI) SECTION ==================== -->
+    <section id="about" class="section-padding bg-section-about">
+        <div class="container">
+            <div class="row align-items-center gy-5 mb-5">
+                <!-- Foto Profil Kedua / Ilustrasi Aktivitas -->
+                <div class="col-lg-5 text-center">
+                    <img src="gambar/profil2.jpeg"
+                         alt="Aktivitas Coding" 
+                         class="img-fluid rounded-4 shadow-sm">
+                </div>
+                
+                <!-- Informasi Diri -->
+                <div class="col-lg-7">
+                    <span class="section-badge">Tentang Saya</span>
+                    <h2 class="fw-bold mb-3">Mengenal Lebih Dekat Perjalanan Belajar Saya</h2>
+                    <p class="text-secondary mb-3">
+                        Halo! Nama saya <strong>Riska Amelia</strong>, seorang mahasiswa semester 5 Program Studi Sistem Informasi.
+                    </p>
+                    <p class="text-secondary mb-4">
+                        Website portofolio ini dibuat sebagai bagian dari proyek mata kuliah <strong>Pemrograman Web 1</strong>, sekaligus menjadi wadah untuk mendokumentasikan berbagai tugas dan karya yang telah saya kerjakan.
+                    </p>
+
+                    <!-- Biodata Singkat dalam Grid Bootstrap -->
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <small class="text-muted d-block">Nama Lengkap</small>
+                                <strong>Riska Amelia</strong>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <small class="text-muted d-block">Program Studi</small>
+                                <strong>Sistem Informasi</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Section: 3 Hobi Beserta Gambarnya -->
+            <div class="pt-4 border-top">
+                <div class="text-center mb-4">
+                    <h4 class="fw-bold">Hobi & Aktivitas Favorit Saya</h4>
+                    <p class="text-secondary small">Di sela-sela waktu kuliah, berikut 3 hobi yang sering saya lakukan:</p>
+                </div>
+                <div class="row g-4">
+                    <!-- Hobi 1 -->
+                    <div class="col-md-4">
+                        <div class="hobby-card">
+                            <img src="gambar/hobi1.jpeg"
+                                 alt="Hobi Fotografi">
+                            <div class="p-3 text-center">
+                                <h6 class="fw-bold mb-1"><i class="bi bi-camera-fill text-primary me-1"></i> Fotografi</h6>
+                                <p class="text-secondary small mb-0">Memotret pemandangan alam dan arsitektur kota saat akhir pekan untuk melatih kepekaan visual.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Hobi 2 -->
+                    <div class="col-md-4">
+                        <div class="hobby-card">
+                            <img src="gambar/hobi2.jpeg"
+                                 alt="berolahraga">
+                            <div class="p-3 text-center">
+                                <h6 class="fw-bold mb-1"><i class="bi bi-heart-pulse-fill text-primary me-1"></i>Berolahraga</h6>
+                                <p class="text-secondary small mb-0">Menjaga kebugaran tubuh dengan berlari santai di sore hari</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Hobi 3 -->
+                    <div class="col-md-4">
+                        <div class="hobby-card">
+                            <img src="gambar/hobi3.jpeg"
+                                 alt="Hobi makup">
+                            <div class="p-3 text-center">
+                                <h6 class="fw-bold mb-1"><i class="bi bi-sparkles text-primary me-1"></i> Bermekup</h6>
+                                <p class="text-secondary small mb-0">Jika ada waktu luang bermekup salah satu Hobi yang selalu dilakukan untuk kesenangan diri</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gelombang Transisi: About Me (#ffffff) -> Skills (#eef2ff) -->
+    <div style="background-color: #ffffff;">
+        <svg class="wave-divider" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path fill="#eef2ff" d="M0,32L60,42.7C120,53,240,75,360,74.7C480,75,600,53,720,42.7C840,32,960,32,1080,48C1200,64,1320,96,1380,112L1440,128L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z"></path>
+        </svg>
+    </div>
+
+    <!-- ==================== 4. SKILLS (3 FOTO DIRI SEDANG MEMBUAT PROYEK) SECTION ==================== -->
+    <section id="skills" class="section-padding bg-section-skills">
+        <div class="container">
+            <div class="text-center max-w-2xl mx-auto mb-5">
+                <span class="section-badge" style="background-color: rgba(79, 70, 229, 0.12); color: #4338ca;">Kemampuan & Praktik</span>
+                <h2 class="fw-bold">Skills & Aktivitas Pembuatan Proyek</h2>
+                <p class="text-secondary">Dokumentasi keahlian saya saat pembuatan proyek berlangsung.</p>
+            </div>
+
+            <!-- Grid 3 Gambar Diri Sedang Membuat Proyek -->
+            <div class="row g-4">
+                <!-- Skill 1 -->
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <div class="skill-photo-container">
+                            <img src= "gambar/skill1.jpeg"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/4338ca/ffffff?text=Foto+Diri+Ngoding+Web';" 
+                                 alt="Membuat Struktur Website HTML CSS Bootstrap">
+                        </div>
+                        <div class="p-4 text-center">
+                            <h5 class="fw-bold mb-2">Proses Editing Vidio Pada Adobe premier & Adobe Animate</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <div class="skill-photo-container">
+                            <img src="gambar/skill2.jpeg"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/3730a3/ffffff?text=Foto+Diri+JavaScript';" 
+                                 alt="Menulis Kode Logika JavaScript">
+                        </div>
+                        <div class="p-4 text-center">
+                            <h5 class="fw-bold mb-2">Proses Pemotretan</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <div class="skill-photo-container">
+                            <img src="gambar/skil3.jpeg"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e1b4b/ffffff?text=Foto+Diri+Desain+UI';" 
+                                 alt="Merancang Wireframe dan UI Proyek">
+                        </div>
+                        <div class="p-4 text-center">
+                            <h5 class="fw-bold mb-2">Pembuatan Website Sederhana yang dikerjakan Setiap Pekan</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gelombang Transisi: Skills (#e0e7ff) -> Portfolio (#f0fdf4) -->
+    <div style="background-color: #e0e7ff;">
+        <svg class="wave-divider" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path fill="#f0fdf4" d="M0,96L80,85.3C160,75,320,53,480,53.3C640,53,800,75,960,80C1120,85,1280,75,1360,69.3L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+        </svg>
+    </div>
+
+    <!-- ==================== 5. PORTFOLIO / PROJECTS (5 GAMBAR PROYEK) SECTION ==================== -->
+    <section id="projects" class="section-padding bg-section-projects">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Daftar Proyek Terbaru</h2>
+                <p class="text-secondary">Berikut adalah 5 proyek pilihan yang telah saya kerjakan.</p>
+            </div>
+
+            <!-- Grid 5 Proyek -->
+            <div class="row g-4 justify-content-center" id="projectContainer">
+                <!-- Proyek 1 -->
+                <div class="col-md-6 col-lg-4 project-item" data-category="web">
+                    <div class="card project-card">
+                        <div class="project-img-container">
+                            <img src="gambar/projek2.jpeg" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/059669/ffffff?text=Proyek+1+Company+Profile';" 
+                                 alt="Website Company Profile">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold">Surat Undangan Pernikahan Simple</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyek 2 -->
+                <div class="col-md-6 col-lg-4 project-item" data-category="app">
+                    <div class="card project-card">
+                        <div class="project-img-container">
+                            <img src="gambar/projek3.jpeg"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/047857/ffffff?text=Proyek+2+To-Do+List';" 
+                                 alt="Aplikasi To-Do List">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold">Animasi Berjalan</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyek 3 -->
+                <div class="col-md-6 col-lg-4 project-item" data-category="web">
+                    <div class="card project-card">
+                        <div class="project-img-container">
+                            <img src="gambar/projek4.jpeg" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/10b981/ffffff?text=Proyek+3+E-Commerce';" 
+                                 alt="Desain Toko Online">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold">Animasi 3D</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyek 4 -->
+                <div class="col-md-6 col-lg-4 project-item" data-category="app">
+                    <div class="card project-card">
+                        <div class="project-img-container">
+                            <img src="gambar/projek1.jpeg"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/065f46/ffffff?text=Proyek+4+Kalkulator+IPK';" 
+                                 alt="Kalkulator IPK">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold">Aplikasi SmartKas</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyek 5 -->
+                <div class="col-md-6 col-lg-4 project-item" data-category="web">
+                    <div class="card project-card">
+                        <div class="project-img-container">
+                            <img src="gambar/projek5.jpeg"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/047857/ffffff?text=Proyek+5+Portal+Event';" 
+                                 alt="Website Event Kampus">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title fw-bold">Pemotretan Pemandangan</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gelombang Transisi: Portfolio (#dcfce7) -> Contact (#fffbeb) -->
+    <div style="background-color: #dcfce7;">
+        <svg class="wave-divider" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path fill="#fffbeb" d="M0,48L60,58.7C120,69,240,91,360,90.7C480,91,600,69,720,53.3C840,37,960,27,1080,32C1200,37,1320,59,1380,69.3L1440,80L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z"></path>
+        </svg>
+    </div>
+
+    <!-- ==================== 6. CONTACT (KONTAK) SECTION ==================== -->
+    <section id="contact" class="section-padding bg-section-contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-badge" style="background-color: rgba(217, 119, 6, 0.14); color: #b45309;">Kontak</span>
+                <h2 class="fw-bold">Hubungi Saya</h2>
+                <p class="text-secondary">Punya pertanyaan seputar proyek atau ingin berkolaborasi? Silakan kirim pesan melalui form di bawah ini.</p>
+            </div>
+
+            <div class="row justify-content-center g-4">
+                <!-- Info Kontak -->
+                <div class="col-lg-4">
+                    <div class="p-4 bg-primary text-white rounded-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="fw-bold mb-3">Informasi Kontak</h4>
+                            <p class="text-white-50 mb-4">Jangan ragu untuk menghubungi saya kapan saja. Saya akan membalas pesan Anda secepat mungkin.</p>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-geo-alt-fill fs-4 me-3"></i>
+                                <div>
+                                    <small class="d-block text-white-50">Lokasi</small>
+                                    <span>Jl. Raya Pandeglang km.7</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-envelope-fill fs-4 me-3"></i>
+                                <div>
+                                    <small class="d-block text-white-50">Email</small>
+                                    <span>riskaamelia@gmail.com</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                                <i class="bi bi-instagram fs-4 me-3"></i>
+                                <div>
+                                    <small class="d-block text-white-50">instagram</small>
+                                    <span>@riskaamel29</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ikon Sosial Media -->
+                        <div class="d-flex gap-3 pt-3 border-top border-white border-opacity-25">
+                            <a href="https://github.com" target="_blank" class="text-white fs-5"><i class="bi bi-github"></i></a>
+                            <a href="https://linkedin.com" target="_blank" class="text-white fs-5"><i class="bi bi-linkedin"></i></a>
+                            <a href="https://instagram.com" target="_blank" class="text-white fs-5"><i class="bi bi-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Pesan Langsung -->
+                <div class="col-lg-7">
+                    <div class="p-4 p-md-5 bg-white contact-box">
+                        <!-- Notifikasi Sukses (Pengganti Alert) -->
+                        <div id="formAlert" class="alert alert-success d-none rounded-3" role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            <span id="formAlertText">Terima kasih! Pesan Anda telah berhasil terkirim.</span>
+                        </div>
+
+                        <form id="contactForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="senderName" class="form-label fw-semibold">Nama Lengkap</label>
+                                    <input type="text" class="form-control" id="senderName" placeholder="Masukkan nama Anda" required>
+                                    <div class="invalid-feedback">Harap isi nama lengkap Anda.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="senderEmail" class="form-label fw-semibold">Alamat Email</label>
+                                    <input type="email" class="form-control" id="senderEmail" placeholder="nama@email.com" required>
+                                    <div class="invalid-feedback">Harap masukkan alamat email yang valid.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="senderSubject" class="form-label fw-semibold">Subjek Pesan</label>
+                                    <input type="text" class="form-control" id="senderSubject" placeholder="Contoh: Diskusi Proyek Web" required>
+                                    <div class="invalid-feedback">Harap isi subjek pesan.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="senderMessage" class="form-label fw-semibold">Isi Pesan</label>
+                                    <textarea class="form-control" id="senderMessage" rows="4" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+                                    <div class="invalid-feedback">Pesan tidak boleh kosong.</div>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-primary-custom w-100">
+                                        <i class="bi bi-send-fill me-2"></i>Kirim Pesan Sekarang
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gelombang Transisi: Contact (#fef3c7) -> Footer (#1e293b) -->
+    <div style="background-color: #fef3c7;">
+        <svg class="wave-divider" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path fill="#1e293b" d="M0,64L80,58.7C160,53,320,43,480,48C640,53,800,75,960,80C1120,85,1280,75,1360,69.3L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+        </svg>
+    </div>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-section-footer text-white py-4">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-6 text-center text-md-start">
+                    <span class="fw-bold fs-5 text-primary">Riska<span class="text-white">Dev.</span></span>
+                    <p class="text-white-50 small mb-0 mt-1">
+                        &copy; 2026 Riska Amelia. Dibuat untuk Tugas Project Pemrograman Web 1.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#home" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                        <i class="bi bi-arrow-up me-1"></i>Kembali ke Atas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Bootstrap untuk Detail Proyek -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="projectModalLabel">Judul Proyek</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="projectModalDesc" class="text-secondary"></p>
+                    <div class="p-3 bg-light rounded-3">
+                        <small class="text-muted d-block">Teknologi yang digunakan:</small>
+                        <strong id="projectModalTech" class="text-primary"></strong>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-3" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript untuk Interaktivitas -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Efek Bayangan Navbar saat Halaman di-Scroll
+            const navbar = document.getElementById('mainNavbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Tutup Menu Mobile Otomatis saat Link Diklik
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navbarCollapse = document.getElementById('navbarNav');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                        bsCollapse.hide();
+                    }
+                });
+            });
+
+            // 3. Filter Kategori Proyek (Semua / Website / Aplikasi JS)
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectItems = document.querySelectorAll('.project-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset status aktif tombol
+                    filterBtns.forEach(b => {
+                        b.classList.remove('btn-success', 'active');
+                        b.classList.add('btn-outline-success');
+                    });
+                    btn.classList.remove('btn-outline-success');
+                    btn.classList.add('btn-success', 'active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    projectItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 4. Menampilkan Detail Proyek di Modal Bootstrap
+            const detailBtns = document.querySelectorAll('.view-detail-btn');
+            const projectModal = new bootstrap.Modal(document.getElementById('projectModal'));
+            
+            detailBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('projectModalLabel').textContent = btn.getAttribute('data-title');
+                    document.getElementById('projectModalDesc').textContent = btn.getAttribute('data-desc');
+                    document.getElementById('projectModalTech').textContent = btn.getAttribute('data-tech');
+                    projectModal.show();
+                });
+            });
+
+            // 5. Validasi dan Pengiriman Form Kontak (Tanpa alert() bawaan browser)
+            const contactForm = document.getElementById('contactForm');
+            const formAlert = document.getElementById('formAlert');
+            const formAlertText = document.getElementById('formAlertText');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                if (!contactForm.checkValidity()) {
+                    e.stopPropagation();
+                    contactForm.classList.add('was-validated');
+                    return;
+                }
+
+                const senderName = document.getElementById('senderName').value.trim();
+                formAlertText.textContent = `Halo ${senderName}, pesan Anda berhasil dikirim! Terima kasih telah menghubungi saya.`;
+                formAlert.classList.remove('d-none');
+
+                // Reset formulir setelah berhasil dikirim
+                contactForm.reset();
+                contactForm.classList.remove('was-validated');
+
+                // Sembunyikan notifikasi otomatis setelah 5 detik
+                setTimeout(() => {
+                    formAlert.classList.add('d-none');
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
